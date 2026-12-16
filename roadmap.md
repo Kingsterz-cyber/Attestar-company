@@ -5,6 +5,5 @@
 - [x] Inspect products.zip and add five clearly readable filter part numbers as exact catalogue matches
 - [ ] Load verified filter cross-reference records (uploaded images identify products, not verified alternative pairs; awaiting sourced compatibility data)
 - [x] Retain existing sample testimonials for now, as the owner confirmed
-- [x] Refine homepage typography, light/dark section rhythm, training cards and responsive product columns
 - [ ] Replace indicative prices with confirmed catalogue prices (awaiting owner)
 - [ ] Remaining company contact information beyond WhatsApp (awaiting owner)
