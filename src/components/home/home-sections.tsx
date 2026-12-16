@@ -28,7 +28,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useId, useState } from "react";
-import heroImage from "../../assets/attestar-hero-generator.jpeg.asset.json";
+import heroImage from "./public/images/attestar-hero-generator.jpeg";
 import { whatsappUrl, generalWhatsAppUrl } from "../../lib/whatsapp";
 
 /* 1 — Hero (Frame 4(1)) */
@@ -37,7 +37,7 @@ export function HomeHero() {
     <section className="ax-hero" aria-labelledby="hero-title">
       <img
         className="ax-hero-photo"
-        src={heroImage.url}
+        src="/images/attestar-hero-generator.jpeg"
         alt="Industrial diesel generator in a dramatically lit studio"
         width={1344}
         height={756}
