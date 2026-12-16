@@ -38,4 +38,5 @@ use the editor.
 - Contact submissions use a validated server function and a private Cloud table; no public submission read path exists.
 - Keep the support-topic controls and enquiry UI in src/components/contact-experience.tsx, shared by the homepage and contact route so both submission paths remain consistent.
 - Filter cross-references come only from the Cloud table filter_cross_references (verified rows with a source) plus exact catalogue part matches; the lookup never generates or guesses alternatives.
+- Transcribe only clearly readable product labels into catalogue metadata and retain the supplied filename as evidence; an image identifying a part does not verify interchangeability.
 - Keep editorial pull-quote content in src/components/social-proof.tsx and label it as editorial until verified customer stories are supplied.
