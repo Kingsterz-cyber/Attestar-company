@@ -49,10 +49,11 @@ export function HomeHero() {
       <div className="container ax-hero-content">
         <span className="ax-kicker">Generator parts · Services · Training</span>
         <h1 id="hero-title" className="ax-hero-title">
-          Powering Performance
+          Powering
           <br />
-          <em>Through Parts, Expertise</em>
-          <br />& Training.
+          <em>Performance.</em>
+          <br />
+          Beyond Limits.
         </h1>
         <p className="ax-hero-lead">
           Generator parts, electromechanical services and practical technical training for
@@ -297,11 +298,31 @@ export function TechnicalExpertise() {
 
 /* 6 — Training promotion (Frame 8, highlighted card grid) */
 const trainingTopics: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: BookOpen, title: "Generator Fundamentals", text: "How a generator set works, from start-up to shutdown." },
-  { icon: Cog, title: "Engine Components", text: "The parts that keep a diesel engine running." },
-  { icon: Zap, title: "Electrical Systems", text: "Controls, wiring and the alternator side of the set." },
-  { icon: CalendarCheck, title: "Generator Maintenance", text: "Routine checks and servicing done safely." },
-  { icon: Search, title: "Fault Identification", text: "Read the signs and trace common faults." },
+  {
+    icon: BookOpen,
+    title: "Generator Fundamentals",
+    text: "Identify the main generator systems and follow the sequence from safe start-up to shutdown.",
+  },
+  {
+    icon: Cog,
+    title: "Engine Components",
+    text: "Explore the engine’s major components and how each contributes to reliable operation.",
+  },
+  {
+    icon: Zap,
+    title: "Electrical Systems",
+    text: "Trace power through the alternator, controls and wiring to understand the electrical side of the set.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Generator Maintenance",
+    text: "Learn the purpose of routine inspection, lubrication and filter servicing, with safety at each step.",
+  },
+  {
+    icon: Search,
+    title: "Fault Identification",
+    text: "Practise observing symptoms, checking likely causes and narrowing down common generator faults.",
+  },
 ];
 
 export function TrainingPromotion() {
