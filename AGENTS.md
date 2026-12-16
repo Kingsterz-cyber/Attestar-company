@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep the supplied product metadata and asset imports in src/lib/catalog.ts; search and category counts use this single source so catalogue paths agree.
+- Keep site navigation and footer in the root layout; content pages remain separate file routes for direct links and discoverability.
+- Product detail routes use products_.$id.tsx to avoid nesting under the catalogue UI.
+- Keep colors and layout styles in src/styles.css using semantic oklch tokens; the final "Attestar brand palette" block at the end of the file overrides earlier layers, so palette changes go there.
+- Redesigned homepage sections live in src/components/home/home-sections.tsx with `ax-` prefixed classes, so they never collide with the older preserved section styles.
+- Contact submissions use a validated server function and a private Cloud table; no public submission read path exists.
+- Keep the support-topic controls and enquiry UI in src/components/contact-experience.tsx, shared by the homepage and contact route so both submission paths remain consistent.
+- Filter cross-references come only from the Cloud table filter_cross_references (verified rows with a source) plus exact catalogue part matches; the lookup never generates or guesses alternatives.
+- Keep editorial pull-quote content in src/components/social-proof.tsx and label it as editorial until verified customer stories are supplied.

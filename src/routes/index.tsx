@@ -1,23 +1,175 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { useMemo, useState } from "react";
+import { categories, filterProducts, products } from "../lib/catalog";
+import { pageHead } from "../lib/site";
+import { ProductCard } from "../components/product-card";
+import { ContactExperience } from "../components/contact-experience";
+import {
+  FilterTeaser,
+  HomeHero,
+  TechnicalExpertise,
+  TrainingPromotion,
+  TrustBar,
+  WhyChoose,
+} from "../components/home/home-sections";
+import { SocialProof } from "../components/social-proof";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () =>
+    pageHead(
+      "Generator Parts, Services & Training",
+      "Generator parts, electromechanical services and practical technical training for dependable power solutions.",
+    ),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const hubCategories = categories;
+
+function Home() {
+  const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("");
+  const matchingProducts = useMemo(
+    () => filterProducts(query, activeCategory),
+    [query, activeCategory],
+  );
+  const visibleProducts = matchingProducts.slice(0, 8);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <HomeHero />
+      <TrustBar />
+
+      <section id="parts" className="section parts-hub-section" aria-labelledby="parts-title">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">FIND GENERATOR PARTS</span>
+              <h2 id="parts-title">
+                Find the Parts
+                <br />
+                <em>You Need.</em>
+              </h2>
+            </div>
+            <p>
+              Search the supplied catalogue by product, brand or part number, then confirm your
+              requirement directly on WhatsApp.
+            </p>
+          </div>
+
+          <div className="parts-hub-controls">
+            <label className="hub-search">
+              <Search size={20} />
+              <span className="sr-only">Search the product catalogue</span>
+              <input
+                value={query}
+                maxLength={200}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search products, brands or part numbers…"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear product search"
+                >
+                  Clear
+                </button>
+              )}
+            </label>
+            <div className="hub-category-pills" aria-label="Filter products by category">
+              <button
+                type="button"
+                className={!activeCategory ? "selected" : ""}
+                onClick={() => setActiveCategory("")}
+              >
+                All parts <span>{products.length}</span>
+              </button>
+              {hubCategories.map((category) => (
+                <button
+                  type="button"
+                  key={category.id}
+                  className={activeCategory === category.id ? "selected" : ""}
+                  onClick={() => setActiveCategory(category.id)}
+                >
+                  {category.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="hub-results-line">
+            <p>
+              <strong>{matchingProducts.length}</strong> matching components
+            </p>
+            <Link
+              to="/products"
+              search={{
+                ...(query.trim() ? { q: query.trim() } : {}),
+                ...(activeCategory ? { category: activeCategory } : {}),
+              }}
+              className="text-link"
+            >
+              Open full catalogue <ArrowUpRight size={16} />
+            </Link>
+          </div>
+
+          {visibleProducts.length ? (
+            <div className="product-grid parts-hub-grid">
+              {visibleProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <div className="empty-state hub-empty">
+              <Search size={30} />
+              <h3>No matching components.</h3>
+              <p>Try another name or part number, or send the requirement to our team.</p>
+              <Link
+                to="/contact"
+                search={{ subject: "Help identifying a component" }}
+                className="button primary"
+              >
+                Ask about a part <ArrowUpRight size={16} />
+              </Link>
+            </div>
+          )}
+          <div className="parts-hub-footer">
+            <p>
+              Showing {visibleProducts.length} of {matchingProducts.length} matching components.
+              {import.meta.env.DEV
+                ? " Demo prices are development examples, not confirmed offers. "
+                : " Request current prices and availability for unpriced items. "}
+              Donaldson P555095 is shown at an indicative price; confirm availability and fitment
+              before ordering.
+            </p>
+            {matchingProducts.length > visibleProducts.length && (
+              <Link
+                to="/products"
+                search={{
+                  ...(query.trim() ? { q: query.trim() } : {}),
+                  ...(activeCategory ? { category: activeCategory } : {}),
+                }}
+                className="button light-outline"
+              >
+                View all {matchingProducts.length} components <ArrowRight size={16} />
+              </Link>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <FilterTeaser />
+
+      <TechnicalExpertise />
+
+      <TrainingPromotion />
+
+      <WhyChoose />
+
+      <SocialProof />
+
+      <ContactExperience />
+    </>
   );
 }
