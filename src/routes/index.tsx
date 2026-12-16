@@ -25,6 +25,11 @@ export const Route = createFileRoute("/")({
 });
 
 const hubCategories = categories;
+const featuredProductIds = ["part-00", "part-02", "part-04", "part-05", "part-06", "part-07"];
+const featuredProducts = featuredProductIds.flatMap((id) => {
+  const product = products.find((item) => item.id === id);
+  return product ? [product] : [];
+});
 
 function Home() {
   const [query, setQuery] = useState("");
@@ -33,7 +38,8 @@ function Home() {
     () => filterProducts(query, activeCategory),
     [query, activeCategory],
   );
-  const visibleProducts = matchingProducts.slice(0, 8);
+  const isCuratedPreview = !query.trim() && !activeCategory;
+  const visibleProducts = (isCuratedPreview ? featuredProducts : matchingProducts).slice(0, 6);
 
   return (
     <>
@@ -134,6 +140,18 @@ function Home() {
               </Link>
             </div>
           )}
+          <div className="parts-hub-view-all">
+            <Link
+              to="/products"
+              search={{
+                ...(query.trim() ? { q: query.trim() } : {}),
+                ...(activeCategory ? { category: activeCategory } : {}),
+              }}
+              className="button view-all-components"
+            >
+              View All Components <ArrowRight size={16} />
+            </Link>
+          </div>
           <div className="parts-hub-footer">
             <p>
               Showing {visibleProducts.length} of {matchingProducts.length} matching components.
@@ -143,18 +161,6 @@ function Home() {
               Donaldson P555095 is shown at an indicative price; confirm availability and fitment
               before ordering.
             </p>
-            {matchingProducts.length > visibleProducts.length && (
-              <Link
-                to="/products"
-                search={{
-                  ...(query.trim() ? { q: query.trim() } : {}),
-                  ...(activeCategory ? { category: activeCategory } : {}),
-                }}
-                className="button light-outline"
-              >
-                View all {matchingProducts.length} components <ArrowRight size={16} />
-              </Link>
-            )}
           </div>
         </div>
       </section>

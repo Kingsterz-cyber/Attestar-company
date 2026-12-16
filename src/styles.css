@@ -6023,3 +6023,385 @@ html.dark {
     transform: none;
   }
 }
+
+/* ==========================================================================
+ * Homepage refinement and deliberate Attestar dark theme.
+ * Semantic surfaces and text tones are shared by every route.
+ * ======================================================================== */
+:root {
+  --surface-elevated: var(--card);
+  --surface-secondary: var(--secondary);
+  --section-surface: var(--card);
+  --text-secondary: var(--steel-ink);
+  --text-muted: var(--steel);
+  --input-bg: var(--card);
+  --teal-readable: var(--teal-deep);
+  --on-dark-secondary: oklch(0.8051 0.0115 226.02);
+  --on-dark-muted: oklch(0.6941 0.0173 227.08);
+  --primary-foreground: oklch(1 0 0);
+}
+
+html.dark {
+  color-scheme: dark;
+  --background: oklch(0.1923 0.0112 242.38);
+  --foreground: var(--ivory);
+  --card: oklch(0.2782 0.0178 234.61);
+  --card-foreground: var(--ivory);
+  --popover: var(--card);
+  --popover-foreground: var(--ivory);
+  --primary: var(--teal);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.315 0.0215 226.05);
+  --secondary-foreground: var(--ivory);
+  --muted: var(--secondary);
+  --muted-foreground: var(--on-dark-secondary);
+  --accent: var(--teal);
+  --accent-foreground: oklch(1 0 0);
+  --border: oklch(0.3665 0.0208 231.58);
+  --input: var(--border);
+  --ring: oklch(0.72 0.1 195);
+  --surface: var(--graphite);
+  --surface-elevated: var(--card);
+  --surface-secondary: var(--secondary);
+  --section-surface: var(--graphite);
+  --text-secondary: var(--on-dark-secondary);
+  --text-muted: var(--on-dark-muted);
+  --input-bg: var(--card);
+  --teal-readable: oklch(0.72 0.1 195);
+  --steel: var(--on-dark-muted);
+  --steel-ink: var(--on-dark-secondary);
+  --graphite-soft: var(--card);
+  --graphite-line: var(--border);
+  --ice-light: var(--surface-secondary);
+  --glass-bg: var(--card);
+  --glass-border: var(--border);
+  --glass-dark-bg: oklch(0.958 0.0083 91.48 / 0.06);
+  --glass-dark-border: var(--border);
+  --teal-soft: oklch(0.5423 0.0907 198.76 / 0.18);
+}
+
+/* Editorial hero with intentional lines and readable supporting copy. */
+.ax-hero-title {
+  max-width: 600px;
+  font-size: clamp(38px, 5.1vw, 70px);
+  line-height: 1.02;
+}
+.ax-hero-title span,
+.ax-hero-title em {
+  display: block;
+  white-space: nowrap;
+}
+.ax-hero-lead {
+  max-width: 510px;
+  color: var(--on-dark-secondary);
+}
+.ax-btn-teal {
+  color: oklch(1 0 0);
+}
+.ax-trust-item small {
+  color: var(--on-dark-secondary);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+.ax-trust-item svg {
+  color: oklch(0.72 0.1 195);
+}
+
+/* Six-product curated preview and a consistently visible catalogue action. */
+.parts-hub-section,
+.ax-filter {
+  color: var(--foreground);
+  background: var(--background);
+}
+.parts-hub-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.parts-hub-controls,
+.hub-search,
+.product-card,
+.catalogue-search {
+  border-color: var(--border);
+  background: var(--surface-elevated);
+}
+.hub-search,
+.hub-search input,
+.hub-category-pills button,
+.product-info h3,
+.product-price strong {
+  color: var(--foreground);
+}
+.hub-search input::placeholder,
+.product-info > p,
+.product-price span,
+.parts-hub-footer p {
+  color: var(--text-secondary);
+}
+.hub-category-pills button.selected {
+  color: oklch(1 0 0);
+  border-color: var(--graphite);
+  background: var(--graphite);
+}
+.product-card {
+  box-shadow: 0 10px 30px oklch(0.12 0.015 250 / 0.1);
+}
+.product-image,
+.product-card:hover .product-image,
+.detail-image {
+  background: oklch(1 0 0);
+}
+.part-pill {
+  color: var(--teal-readable);
+  background: var(--teal-soft);
+}
+.parts-hub-view-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+.button.view-all-components {
+  min-height: 50px;
+  padding: 13px 26px;
+  color: oklch(1 0 0);
+  border: 1px solid var(--graphite);
+  border-radius: 10px;
+  background: var(--graphite);
+  box-shadow: 0 10px 24px oklch(0.12 0.015 250 / 0.16);
+}
+.button.view-all-components:hover {
+  color: oklch(1 0 0);
+  border-color: var(--teal);
+  background: var(--graphite-soft);
+  box-shadow: 0 12px 28px oklch(0.5423 0.0907 198.76 / 0.18);
+}
+.parts-hub-footer {
+  justify-content: center;
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* Compact filter search remains distinct from adjacent surfaces. */
+.ax-filter-panel {
+  border-color: var(--graphite-line);
+}
+.ax-filter-copy p,
+.ax-filter-meta,
+.ax-filter-input,
+.ax-filter-input input::placeholder {
+  color: var(--on-dark-secondary);
+}
+.ax-filter-input {
+  border-color: oklch(0.3665 0.0208 231.58);
+  background: oklch(0.2782 0.0178 234.61);
+}
+.ax-filter-input:focus-within {
+  border-color: oklch(0.72 0.1 195);
+  box-shadow: 0 0 0 3px oklch(0.5423 0.0907 198.76 / 0.2);
+}
+
+/* Technical expertise uses semantic surfaces, headings and active states. */
+.ax-expertise {
+  background: var(--section-surface);
+}
+.ax-center-head h2,
+.ax-tab-card h3,
+.ax-feature-grid h4,
+.ax-topic h3 {
+  color: var(--foreground);
+}
+.ax-center-head p,
+.ax-feature-grid p,
+.ax-tab-card p,
+.ax-topic p {
+  color: var(--text-secondary);
+}
+.ax-overline,
+.ax-tabs button svg,
+.ax-feature-grid li > svg,
+.ax-topic-icon {
+  color: var(--teal-readable);
+}
+.ax-tabs button {
+  color: var(--text-secondary);
+}
+.ax-tabs button:hover,
+.ax-tabs button.is-active {
+  color: var(--foreground);
+}
+.ax-tab-card {
+  border-color: var(--border);
+  background: var(--surface-elevated);
+}
+.ax-btn-line {
+  color: var(--foreground);
+  border-color: var(--border);
+}
+.ax-btn-line:hover {
+  color: var(--teal-readable);
+  border-color: var(--teal-readable);
+}
+
+/* Confirmed six-topic curriculum, descriptive labels and instructor CTA. */
+.ax-training {
+  background: var(--background);
+}
+.ax-training-labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 30px;
+  margin: -14px 0 32px;
+  color: var(--text-secondary);
+  font-family: var(--font-outfit);
+  font-size: 13px;
+}
+.ax-training-labels span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ax-training-labels svg {
+  flex-shrink: 0;
+  color: var(--teal-readable);
+}
+.ax-topic {
+  border-color: var(--border);
+  background: var(--surface-elevated);
+}
+.ax-training-note {
+  max-width: 680px;
+  margin: 30px auto 0;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.ax-training-actions {
+  margin-top: 24px;
+}
+
+/* Existing dark editorial sections retain their composition in both themes. */
+.ax-why-lead,
+.ax-why-grid p {
+  color: var(--on-dark-secondary);
+}
+.ax-why-grid > div {
+  padding-top: 18px;
+  border-top: 1px solid var(--graphite-line);
+}
+.social-proof-section {
+  --muted-foreground: var(--on-dark-secondary);
+  --border: var(--graphite-line);
+  --card: var(--graphite-soft);
+  background: var(--graphite);
+}
+.social-proof-section small,
+.social-proof-section time,
+.social-engagement,
+.social-brand-label,
+.social-brand-list {
+  color: var(--on-dark-secondary);
+}
+html.dark .social-proof-section {
+  --card: oklch(0.2782 0.0178 234.61);
+  --border: oklch(0.3665 0.0208 231.58);
+  background: var(--graphite);
+}
+
+/* Forms, search controls and content pages share the same input semantics. */
+.form-field label,
+.form-subtitle,
+.form-privacy,
+.contact13-panel h2 {
+  color: var(--foreground);
+}
+.form-field input,
+.form-field textarea,
+.filter-sidebar select {
+  color: var(--foreground);
+  border-color: var(--border);
+  background: var(--input-bg);
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder,
+.catalogue-search input::placeholder {
+  color: var(--text-muted);
+}
+.form-field input:focus,
+.form-field textarea:focus,
+.filter-sidebar select:focus {
+  border-color: var(--ring);
+}
+.contact-form-panel,
+.contact13-panel,
+.training-track-card,
+.training-deliverables,
+.training-area-grid article,
+.about-values > div {
+  border-color: var(--border);
+}
+html.dark .contact13-section {
+  background: var(--background);
+}
+html.dark .contact13-panel {
+  background: var(--surface);
+}
+.text-link,
+.detail-price strong,
+.training-track-meta span {
+  color: var(--teal-readable);
+}
+
+/* Footer hierarchy remains readable without introducing another palette. */
+.site-footer {
+  color: var(--ivory);
+  border-color: var(--graphite-line);
+  background: var(--graphite);
+}
+.site-footer h3,
+.site-footer p,
+.footer-bottom,
+.footer-whatsapp {
+  color: var(--on-dark-secondary);
+}
+.footer-grid > div > a:not(:has(.brand)) {
+  color: var(--ivory);
+}
+.footer-grid > div > a:not(:has(.brand)):hover,
+.footer-whatsapp:hover {
+  color: oklch(0.72 0.1 195);
+}
+
+@media (max-width: 1024px) {
+  .parts-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .ax-hero-title {
+    font-size: clamp(38px, 11vw, 54px);
+  }
+  .ax-hero-photo {
+    opacity: 0.68;
+  }
+  .ax-training-labels {
+    align-items: flex-start;
+    gap: 12px 22px;
+    margin-top: -8px;
+  }
+}
+@media (max-width: 600px) {
+  .parts-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .parts-hub-view-all .button {
+    width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .parts-hub-grid {
+    grid-template-columns: 1fr;
+  }
+  .ax-training-labels {
+    flex-direction: column;
+    align-items: center;
+  }
+}

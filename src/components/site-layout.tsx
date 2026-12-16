@@ -39,8 +39,16 @@ export function Header() {
 
   useEffect(() => setReady(true), []);
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-  }, [darkMode]);
+    setDarkMode(document.documentElement.classList.contains("dark"));
+    const syncTheme = (event: StorageEvent) => {
+      if (event.key !== "attestar-theme") return;
+      const enabled = event.newValue === "dark";
+      setDarkMode(enabled);
+      document.documentElement.classList.toggle("dark", enabled);
+    };
+    window.addEventListener("storage", syncTheme);
+    return () => window.removeEventListener("storage", syncTheme);
+  }, []);
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
@@ -48,6 +56,17 @@ export function Header() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+
+  const toggleTheme = () => {
+    const enabled = !darkMode;
+    setDarkMode(enabled);
+    document.documentElement.classList.toggle("dark", enabled);
+    try {
+      localStorage.setItem("attestar-theme", enabled ? "dark" : "light");
+    } catch {
+      // The selected theme still applies when browser storage is unavailable.
+    }
+  };
 
   return (
     <header
@@ -74,7 +93,7 @@ export function Header() {
           className="theme-toggle"
           aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
           aria-pressed={darkMode}
-          onClick={() => setDarkMode((enabled) => !enabled)}
+          onClick={toggleTheme}
         >
           {darkMode ? <Sun size={18} /> : <Moon size={18} />}
         </button>

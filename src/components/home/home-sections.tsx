@@ -23,7 +23,6 @@ import {
   Search,
   ShieldCheck,
   Siren,
-  Users,
   Wrench,
   Zap,
   type LucideIcon,
@@ -49,14 +48,13 @@ export function HomeHero() {
       <div className="container ax-hero-content">
         <span className="ax-kicker">Generator parts · Services · Training</span>
         <h1 id="hero-title" className="ax-hero-title">
-          Powering Performance
-          <br />
-          <em>Through Parts, Expertise</em>
-          <br />& Training.
+          <span>Power Built</span>
+          <em>Beyond the</em>
+          <span>Standard.</span>
         </h1>
         <p className="ax-hero-lead">
-          Generator parts, electromechanical services and practical technical training for
-          dependable power solutions.
+          Generator parts, electromechanical services and practical technical training for those
+          who keep essential power systems running.
         </p>
         <div className="ax-hero-actions">
           <Link to="/products" className="ax-btn ax-btn-teal">
@@ -171,7 +169,7 @@ const expertiseAreas: ExpertiseArea[] = [
     id: "maintenance",
     label: "Generator Maintenance",
     icon: CalendarCheck,
-    summary: "Routine servicing that helps prevent sudden breakdowns.",
+    summary: "Routine maintenance support to help keep generator systems operating reliably.",
     items: [
       { icon: Droplets, title: "Oil & filter changes", text: "Routine oil changes with fuel and air filter replacement." },
       { icon: Gauge, title: "Fluid checks", text: "Fluid levels checked as part of scheduled servicing." },
@@ -183,7 +181,7 @@ const expertiseAreas: ExpertiseArea[] = [
     id: "repair",
     label: "Generator Repair",
     icon: Wrench,
-    summary: "Troubleshooting when a generator lets you down.",
+    summary: "Technical support for generator components and repair requirements.",
     items: [
       { icon: Power, title: "Starting problems", text: "Help when a generator will not start." },
       { icon: Siren, title: "Unexpected shutdowns", text: "Find out why a unit stops during operation." },
@@ -195,7 +193,7 @@ const expertiseAreas: ExpertiseArea[] = [
     id: "troubleshooting",
     label: "Technical Troubleshooting",
     icon: Search,
-    summary: "On-site support across Rwanda for electrical faults.",
+    summary: "Assistance with identifying and understanding generator performance issues.",
     items: [
       { icon: MapPin, title: "On-site field visits", text: "Troubleshooting at your generator’s location." },
       { icon: Cable, title: "Panel wiring", text: "Help with generator and panel wiring." },
@@ -207,7 +205,7 @@ const expertiseAreas: ExpertiseArea[] = [
     id: "electromechanical",
     label: "Electromechanical Support",
     icon: PanelsTopLeft,
-    summary: "Controls, switching and voltage stability.",
+    summary: "Support relating to generator electrical and mechanical systems.",
     items: [
       { icon: PanelsTopLeft, title: "ATS panel checks", text: "Automatic transfer switches that move the load when grid power fails." },
       { icon: RefreshCw, title: "Power transfer", text: "Support so the generator takes over smoothly." },
@@ -297,11 +295,36 @@ export function TechnicalExpertise() {
 
 /* 6 — Training promotion (Frame 8, highlighted card grid) */
 const trainingTopics: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: BookOpen, title: "Generator Fundamentals", text: "How a generator set works, from start-up to shutdown." },
-  { icon: Cog, title: "Engine Components", text: "The parts that keep a diesel engine running." },
-  { icon: Zap, title: "Electrical Systems", text: "Controls, wiring and the alternator side of the set." },
-  { icon: CalendarCheck, title: "Generator Maintenance", text: "Routine checks and servicing done safely." },
-  { icon: Search, title: "Fault Identification", text: "Read the signs and trace common faults." },
+  {
+    icon: BookOpen,
+    title: "Generator Fundamentals",
+    text: "Understand generator operation, major components and the basic principles behind power generation.",
+  },
+  {
+    icon: Cog,
+    title: "Engine Components",
+    text: "Explore the key engine components and understand their individual functions.",
+  },
+  {
+    icon: Droplets,
+    title: "Fuel Systems",
+    text: "Understand the role of fuel-system components in generator operation and performance.",
+  },
+  {
+    icon: Zap,
+    title: "Electrical Systems",
+    text: "Develop an understanding of generator electrical components and their functions.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Generator Maintenance",
+    text: "Explore maintenance principles, equipment inspection and proper generator care.",
+  },
+  {
+    icon: Search,
+    title: "Fault Identification",
+    text: "Understand common generator faults and the principles used to investigate technical problems.",
+  },
 ];
 
 export function TrainingPromotion() {
@@ -312,31 +335,31 @@ export function TrainingPromotion() {
           <span className="ax-overline">Practical training</span>
           <h2 id="training-title">Build Practical Skills. Understand Generator Technology.</h2>
           <p>
-            Discover practical generator repair and electromechanical training designed for
-            students, aspiring technicians and individuals looking to strengthen their technical
-            knowledge.
+            Explore practical generator repair and electromechanical training that connects
+            technical knowledge with real equipment, helping learners develop a stronger
+            understanding of generator systems, components and maintenance.
           </p>
         </div>
+        <div className="ax-training-labels" aria-label="Training approach">
+          <span>
+            <BookOpen size={16} aria-hidden="true" /> Practical Learning
+          </span>
+          <span>
+            <Cog size={16} aria-hidden="true" /> Generator-Focused Topics
+          </span>
+          <span>
+            <GraduationCap size={16} aria-hidden="true" /> For Aspiring Technicians
+          </span>
+        </div>
         <div className="ax-training-grid">
-          {trainingTopics.slice(0, 1).map((topic) => (
-            <TopicCard key={topic.title} {...topic} />
-          ))}
-          <article className="ax-topic ax-topic-highlight">
-            <span className="ax-topic-icon">
-              <Users size={18} aria-hidden="true" />
-            </span>
-            <h3>Who it’s for</h3>
-            <ul className="ax-audience">
-              <li>Students</li>
-              <li>Aspiring Technicians</li>
-              <li>Existing Technicians</li>
-            </ul>
-            <p>Dates, fees and arrangements are discussed directly with our instructor.</p>
-          </article>
-          {trainingTopics.slice(1).map((topic) => (
+          {trainingTopics.map((topic) => (
             <TopicCard key={topic.title} {...topic} />
           ))}
         </div>
+        <p className="ax-training-note">
+          Interested in developing your technical skills? Contact Attestar to discuss training
+          opportunities, schedules and enrollment.
+        </p>
         <div className="ax-training-actions">
           <Link to="/training" className="ax-btn ax-btn-teal">
             Explore Training <ArrowRight size={16} />
