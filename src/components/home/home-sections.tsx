@@ -66,6 +66,8 @@ export function HomeHero() {
         </div>
       </div>
     </section>
+    console.log("Hero image:", heroImage);
+    console.log("Hero image URL:", heroImage.url);
   );
 }
 
