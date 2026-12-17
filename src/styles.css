@@ -48,6 +48,8 @@
   --color-silver: var(--silver);
   --color-gold: var(--gold);
   --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-text-secondary: var(--text-secondary);
   --color-ink: var(--ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -6039,6 +6041,7 @@ html.dark {
   --on-dark-secondary: oklch(0.8051 0.0115 226.02);
   --on-dark-muted: oklch(0.6941 0.0173 227.08);
   --primary-foreground: oklch(1 0 0);
+  --destructive: oklch(0.49 0.15 25);
 }
 
 html.dark {
@@ -6067,6 +6070,7 @@ html.dark {
   --text-secondary: var(--on-dark-secondary);
   --text-muted: var(--on-dark-muted);
   --input-bg: var(--card);
+  --destructive: oklch(0.78 0.12 25);
   --teal-readable: oklch(0.72 0.1 195);
   --steel: var(--on-dark-muted);
   --steel-ink: var(--on-dark-secondary);
@@ -6094,6 +6098,11 @@ html.dark {
 .ax-hero-lead {
   max-width: 510px;
   color: var(--on-dark-secondary);
+}
+.social-sample-note {
+  margin-bottom: 18px;
+  color: var(--on-dark-secondary);
+  font-size: 12px;
 }
 .ax-btn-teal {
   color: oklch(1 0 0);
@@ -6139,7 +6148,7 @@ html.dark {
 }
 .hub-category-pills button.selected {
   color: oklch(1 0 0);
-  border-color: var(--graphite);
+  border-color: var(--teal);
   background: var(--graphite);
 }
 .product-card {
@@ -6348,6 +6357,41 @@ html.dark .contact13-panel {
 .detail-price strong,
 .training-track-meta span {
   color: var(--teal-readable);
+}
+
+/* Shared dark-panel copy and link accents are readable in either theme. */
+.page-intro p,
+.responder-card > p,
+.responder-card small,
+.responder-prompt,
+.responder-status,
+.contact-whatsapp-banner small,
+.whatsapp-banner-action,
+.services-cards-section .section-heading > p,
+.services-cards-section .service-option-card > p,
+.training-page-principle p {
+  color: var(--on-dark-secondary);
+}
+.page-intro h1 span,
+.page-intro .eyebrow,
+.responder-card .eyebrow.gold,
+.responder-whatsapp,
+.service-option-action {
+  color: oklch(0.72 0.1 195);
+}
+.ax-btn-ghost-dark {
+  color: var(--foreground);
+}
+.sort-label select {
+  color: var(--foreground);
+  border-color: var(--border);
+  background: var(--input-bg);
+}
+html.dark .view-all-components {
+  border-color: var(--border);
+}
+.form-field [aria-invalid="true"] {
+  border-color: var(--destructive);
 }
 
 /* Footer hierarchy remains readable without introducing another palette. */

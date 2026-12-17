@@ -56,9 +56,10 @@ const testimonialPosts = [
 export function SocialProof() {
   return (
     <section className="social-proof-section section" aria-labelledby="social-proof-title">
+      <p className="container social-sample-note">Sample testimonial layouts — not verified Attestar customer reviews.</p>
       <div className="container social-proof-layout">
         <article className="social-proof-featured">
-          <div className="social-rating" role="img" aria-label="Five-star customer testimonial">
+          <div className="social-rating" role="img" aria-label="Sample five-star rating">
             {Array.from({ length: 5 }, (_, index) => (
               <Star key={index} size={15} fill="currentColor" aria-hidden="true" />
             ))}
@@ -82,7 +83,7 @@ export function SocialProof() {
               <strong>Clara Weiss</strong>
               <small>Head of Ops, Northstar</small>
             </span>
-            <BadgeCheck size={15} aria-label="Verified Attestar testimonial" />
+            <BadgeCheck size={15} aria-hidden="true" />
           </div>
           <div className="social-featured-brands">
             <span className="social-brand-label">In good company</span>
@@ -113,7 +114,7 @@ export function SocialProof() {
                   <span className="social-author-copy">
                     <strong>
                       {post.name}{" "}
-                      <BadgeCheck size={12} aria-label="Verified Attestar testimonial" />
+                      <BadgeCheck size={12} aria-hidden="true" />
                     </strong>
                     <small>{post.handle}</small>
                   </span>

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { categories, filterProducts, products } from "../lib/catalog";
+import { categories, filterProducts, homepageProducts, products } from "../lib/catalog";
 import { pageHead } from "../lib/site";
 import { ProductCard } from "../components/product-card";
 import { ContactExperience } from "../components/contact-experience";
@@ -25,11 +25,6 @@ export const Route = createFileRoute("/")({
 });
 
 const hubCategories = categories;
-const featuredProductIds = ["part-00", "part-02", "part-04", "part-05", "part-06", "part-07"];
-const featuredProducts = featuredProductIds.flatMap((id) => {
-  const product = products.find((item) => item.id === id);
-  return product ? [product] : [];
-});
 
 function Home() {
   const [query, setQuery] = useState("");
@@ -38,8 +33,7 @@ function Home() {
     () => filterProducts(query, activeCategory),
     [query, activeCategory],
   );
-  const isCuratedPreview = !query.trim() && !activeCategory;
-  const visibleProducts = (isCuratedPreview ? featuredProducts : matchingProducts).slice(0, 6);
+  const visibleProducts = homepageProducts(query, activeCategory);
 
   return (
     <>

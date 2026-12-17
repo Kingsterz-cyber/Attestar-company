@@ -1,8 +1,23 @@
 import { describe, it, expect } from "vitest";
-import { products, filterProducts, categories } from "../lib/catalog";
+import { products, filterProducts, homepageProducts, categories } from "../lib/catalog";
 import { contactSchema } from "../lib/contact-schema";
 import { formatRWF, productWhatsAppUrl, whatsappNumber } from "../lib/whatsapp";
 describe("Supplied product search", () => {
+  it("curates six distinct existing products without removing catalogue products", () => {
+    const featured = homepageProducts();
+    expect(featured).toHaveLength(6);
+    expect(new Set(featured.map((product) => product.id)).size).toBe(6);
+    expect(new Set(featured.map((product) => product.category)).size).toBe(6);
+    expect(featured.every((product) => products.includes(product))).toBe(true);
+    expect(products).toHaveLength(31);
+    expect(products.some((product) => product.id === "part-01")).toBe(true);
+    expect(products.some((product) => product.id === "part-03")).toBe(true);
+  });
+  it("caps filtered homepage results at six and preserves exact search matches", () => {
+    expect(homepageProducts("", "filters")).toEqual(filterProducts("", "filters").slice(0, 6));
+    expect(homepageProducts("P555095").map((product) => product.part)).toEqual(["P555095"]);
+    expect(homepageProducts("NOT-A-REAL-PART")).toEqual([]);
+  });
   it("finds the supplied Donaldson part number", () => {
     expect(filterProducts("P555095").map((p) => p.part)).toEqual(["P555095"]);
   });

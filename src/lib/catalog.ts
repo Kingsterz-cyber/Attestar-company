@@ -400,6 +400,16 @@ const suppliedProducts: Product[] = [
 
 export const products: Product[] = suppliedProducts;
 
+const homepageFeaturedIds = ["part-00", "part-02", "part-04", "part-05", "part-06", "part-07"];
+
+export function homepageProducts(query = "", category = "") {
+  if (query.trim() || category) return filterProducts(query, category).slice(0, 6);
+  return homepageFeaturedIds.flatMap((id) => {
+    const product = products.find((item) => item.id === id);
+    return product ? [product] : [];
+  });
+}
+
 export function filterProducts(query: string, category = "", brand = "") {
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   return products.filter(
