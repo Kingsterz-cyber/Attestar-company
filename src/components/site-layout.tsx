@@ -13,6 +13,15 @@ const navigation = [
   { to: "/", hash: "contact", label: "Contact" },
 ] as const;
 
+const footerNavigation = [
+  { to: "/products", label: "Products" },
+  { to: "/services", label: "Services" },
+  { to: "/training", label: "Training" },
+  { to: "/about", label: "About Us" },
+  { to: "/contact", label: "Contact" },
+  { to: "/filter-lookup", label: "Filter Lookup" },
+] as const;
+
 export function Brand() {
   return (
     <span className="brand">
@@ -187,8 +196,8 @@ export function Footer() {
           </div>
           <div>
             <h3>Explore</h3>
-            {navigation.slice(1).map((n) => (
-              <Link key={n.label} to={n.to} {...("hash" in n ? { hash: n.hash } : {})}>
+            {footerNavigation.map((n) => (
+              <Link key={n.label} to={n.to}>
                 {n.label}
               </Link>
             ))}

@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowLeft, Info, MessageCircle } from "lucide-react";
 import { products, categoryName } from "../lib/catalog";
 import { ProductCard } from "../components/product-card";
-import { pageHead } from "../lib/site";
+import { breadcrumbData, jsonLd, pageHead } from "../lib/site";
 import { formatRWF, getProductDisplayPrice, productWhatsAppUrl } from "../lib/whatsapp";
 
 export const Route = createFileRoute("/products_/$id")({
@@ -11,11 +11,31 @@ export const Route = createFileRoute("/products_/$id")({
     if (!product) throw notFound();
     return product;
   },
-  head: ({ loaderData }) =>
-    pageHead(
-      loaderData?.name ?? "Product not found",
-      "Generator component information with indicative pricing when provided and direct WhatsApp ordering.",
-    ),
+  head: ({ loaderData }) => {
+    if (!loaderData) return pageHead(
+      "Component not found", "This generator component could not be found. Browse the Attestar parts catalogue.",
+      "/products", { noindex: true },
+    );
+    const p = loaderData;
+    const path = `/products/${p.id}`;
+    const identifier = p.part || p.id;
+    const description = `${p.name}${p.part ? ` (${p.part})` : ` (catalogue reference ${p.id})`} — ${p.summary || categoryName(p.category)}. Ask Attestar in Rwanda to confirm specifications, fitment, price and availability.`;
+    const head = pageHead(`${p.name} ${identifier} Rwanda`, description, path, { type: "product" });
+    return {
+      ...head,
+      scripts: [
+        jsonLd(breadcrumbData(path, `${p.name} ${identifier}`, true)),
+        jsonLd({
+          "@context": "https://schema.org", "@type": "Product",
+          name: p.name, description,
+          category: categoryName(p.category),
+          ...(p.part ? { sku: p.part } : {}),
+          ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+          // Indicative/demo prices and unconfirmed availability are not offers.
+        }),
+      ],
+    };
+  },
   notFoundComponent: () => (
     <div className="container empty-state">
       <h1>Component not found.</h1>
@@ -44,7 +64,7 @@ function ProductDetail() {
       </Link>
       <div className="detail-grid">
         <div className="detail-image">
-          <img src={p.image} alt={p.name} width={650} height={550} fetchPriority="high" />
+          <img src={p.image} alt={`${p.name}${p.part ? `, part ${p.part}` : ""}`} width={650} height={550} fetchPriority="high" />
         </div>
         <div className="detail-copy">
           <span className="eyebrow">{categoryName(p.category)}</span>

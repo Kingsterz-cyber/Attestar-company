@@ -18,8 +18,10 @@ import { SocialProof } from "../components/social-proof";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "Generator Parts, Services & Training",
-      "Generator parts, electromechanical services and practical technical training for dependable power solutions.",
+      "Attestar Company Limited | Generator Parts & Training Rwanda",
+      "Find generator spare parts, engine oils, starter batteries, filters and generator repair training information at Attestar Company Limited in Rwanda. Contact our team today.",
+      "/",
+      { fullTitle: true },
     ),
   component: Home,
 });
@@ -46,14 +48,15 @@ function Home() {
             <div>
               <span className="eyebrow">FIND GENERATOR PARTS</span>
               <h2 id="parts-title">
-                Find the Parts
+                Generator
                 <br />
-                <em>You Need.</em>
+                <em>Spare Parts.</em>
               </h2>
             </div>
             <p>
-              Search the supplied catalogue by product, brand or part number, then confirm your
-              requirement directly on WhatsApp.
+              Explore generator spare parts, engine oils, starter batteries and fuel hoses for
+              your equipment in Rwanda. Search by product, brand or part number, then confirm
+              fitment and availability directly on WhatsApp.
             </p>
           </div>
 

@@ -20,8 +20,10 @@ export const Route = createFileRoute("/filter-lookup")({
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(lookupQuery(deps.q)),
   head: () =>
     pageHead(
-      "Filter Cross-Reference Lookup",
-      "Search a known generator filter part number to see verified compatible alternatives from Attestar.",
+      "Generator Filter Cross-Reference Lookup Rwanda",
+      "Look up generator oil, fuel and air filter part numbers. Find exact catalogue matches and sourced cross-references when available, or ask Attestar for assistance in Rwanda.",
+      "/filter-lookup",
+      { breadcrumb: "Filter cross-reference" },
     ),
   component: FilterLookup,
   errorComponent: LookupError,

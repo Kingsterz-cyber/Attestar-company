@@ -15,8 +15,10 @@ export const Route = createFileRoute("/products")({
   }),
   head: () =>
     pageHead(
-      "Generator Parts Catalogue",
-      "Search and explore the supplied catalog of generator components and spare parts.",
+      "Generator Spare Parts & Accessories Rwanda",
+      "Browse generator filters, engine oils, starter batteries, fuel hoses and electrical components. Ask Attestar in Rwanda to confirm part fitment, price and availability.",
+      "/products",
+      { breadcrumb: "Generator parts" },
     ),
   component: Products,
 });
@@ -36,9 +38,9 @@ function Products() {
         eyebrow="GENERATOR COMPONENTS"
         title={
           <>
-            Precision parts.
+            Generator Spare Parts
             <br />
-            <span>The right place to start.</span>
+            <span>& Accessories in Rwanda.</span>
           </>
         }
         description="Explore our generator components and spare parts. Search the supplied catalogue to find your next connection."

@@ -8,8 +8,10 @@ export const Route = createFileRoute("/contact")({
   validateSearch: z.object({ subject: z.string().optional() }),
   head: () =>
     pageHead(
-      "Contact & Quote Enquiries",
-      "Tell us about your generator component, engineering service or technical training requirements.",
+      "Contact Attestar Company Limited in Rwanda",
+      "Contact Attestar in Rwanda for generator spare parts, filter identification, technical support or training enquiries. Share your equipment details and request a quote.",
+      "/contact",
+      { breadcrumb: "Contact" },
     ),
   component: Contact,
 });
@@ -23,9 +25,9 @@ function Contact() {
         eyebrow="LET'S FIND YOUR SOLUTION"
         title={
           <>
-            A conversation today.
+            Contact Attestar
             <br />
-            <span>A clearer way forward.</span>
+            <span>in Rwanda.</span>
           </>
         }
         description="Need a component, technical support or practical training? Tell us what you’re working on."

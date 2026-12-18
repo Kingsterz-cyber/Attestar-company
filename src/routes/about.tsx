@@ -6,8 +6,10 @@ import { pageHead } from "../lib/site";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
-      "About Attestar Generator Support",
-      "Generator components, repair services and practical training for operators and engineering teams.",
+      "About Attestar Company Limited in Rwanda",
+      "Meet Attestar Company Limited: generator parts, technical support and practical training enquiries for generator owners, technicians and businesses in Rwanda.",
+      "/about",
+      { breadcrumb: "About Attestar" },
     ),
   component: About,
 });
@@ -18,9 +20,9 @@ function About() {
         eyebrow="OUR APPROACH"
         title={
           <>
-            Generator parts.
+            Supporting Rwanda’s
             <br />
-            <span>Service and training.</span>
+            <span>Generator Industry.</span>
           </>
         }
         description="Parts, practical repair support and training for generator operators and technicians."

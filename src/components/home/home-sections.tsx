@@ -28,7 +28,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useId, useState } from "react";
-import heroImage from "./public/images/attestar-hero-generator.jpeg";
 import { whatsappUrl, generalWhatsAppUrl } from "../../lib/whatsapp";
 
 /* 1 — Hero (Frame 4(1)) */
@@ -48,13 +47,13 @@ export function HomeHero() {
       <div className="container ax-hero-content">
         <span className="ax-kicker">Generator parts · Services · Training</span>
         <h1 id="hero-title" className="ax-hero-title">
-          <span>Power Built</span>
-          <em>Beyond the</em>
-          <span>Standard.</span>
+          <span>Reliable Generator</span>
+          <em>Parts & Technical</em>
+          <span>Expertise in Rwanda</span>
         </h1>
         <p className="ax-hero-lead">
-          Generator parts, electromechanical services and practical technical training for those
-          who keep essential power systems running.
+          Attestar Company Limited connects generator owners and technicians in Rwanda with
+          spare parts, electromechanical support and practical technical training enquiries.
         </p>
         <div className="ax-hero-actions">
           <Link to="/products" className="ax-btn ax-btn-teal">
@@ -334,7 +333,7 @@ export function TrainingPromotion() {
       <div className="container">
         <div className="ax-center-head">
           <span className="ax-overline">Practical training</span>
-          <h2 id="training-title">Build Practical Skills. Understand Generator Technology.</h2>
+          <h2 id="training-title">Generator Repair & Maintenance Training in Rwanda.</h2>
           <p>
             Explore practical generator repair and electromechanical training that connects
             technical knowledge with real equipment, helping learners develop a stronger

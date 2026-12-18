@@ -6087,7 +6087,7 @@ html.dark {
 /* Editorial hero with intentional lines and readable supporting copy. */
 .ax-hero-title {
   max-width: 600px;
-  font-size: clamp(38px, 5.1vw, 70px);
+  font-size: clamp(32px, 4.1vw, 56px);
   line-height: 1.02;
 }
 .ax-hero-title span,
@@ -6421,7 +6421,7 @@ html.dark .view-all-components {
 }
 @media (max-width: 640px) {
   .ax-hero-title {
-    font-size: clamp(38px, 11vw, 54px);
+    font-size: clamp(28px, 7.6vw, 46px);
   }
   .ax-hero-photo {
     opacity: 0.68;

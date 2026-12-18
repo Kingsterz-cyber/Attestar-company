@@ -7,8 +7,10 @@ import { pageHead } from "../lib/site";
 export const Route = createFileRoute("/services")({
   head: () =>
     pageHead(
-      "Generator Repair and Services",
-      "Discuss generator repair, scheduled servicing, automatic power switching, alternator work, testing and on-site support.",
+      "Generator Repair & Maintenance in Rwanda",
+      "Discuss generator repair, maintenance, filter changes, ATS panels, alternator work and fault diagnosis with Attestar in Rwanda. Confirm scope and scheduling.",
+      "/services",
+      { breadcrumb: "Generator services" },
     ),
   component: Services,
 });
@@ -20,9 +22,9 @@ function Services() {
         eyebrow="ENGINEERING IN ACTION"
         title={
           <>
-            Technical support.
+            Generator Repair
             <br />
-            <span>One system at a time.</span>
+            <span>& Maintenance.</span>
           </>
         }
         description="Choose a service area and tell us about your equipment. Scope, suitability and scheduling are confirmed before work begins."

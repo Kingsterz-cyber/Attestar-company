@@ -14,7 +14,7 @@ export function ProductCard({ product: p }: { product: Product }) {
         className="product-image"
         aria-label={`View ${p.name}`}
       >
-        <img src={p.image} alt={p.name} width={400} height={320} loading="lazy" />
+        <img src={p.image} alt={`${p.name}${p.part ? `, part ${p.part}` : ""}`} width={400} height={320} loading="lazy" />
         <span className="product-badge">{categoryName(p.category)}</span>
         <span className="image-arrow">
           <ArrowUpRight size={17} />

@@ -1,15 +1,56 @@
 export const companyName = "Attestar";
 export const companyDescriptor = "ENGINEERING";
-export function pageHead(title: string, description: string) {
+export const legalCompanyName = "Attestar Company Limited";
+
+// Self-referencing paths stay correct when the app receives its public domain.
+export function canonicalPath(path: string) {
+  const clean = path.split(/[?#]/)[0] || "/";
+  return clean === "/" ? "/" : `/${clean.replace(/^\/+|\/+$/g, "")}`;
+}
+
+export function jsonLd(data: Record<string, unknown>) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify(data).replace(/</g, "\\u003c"),
+  };
+}
+
+export function breadcrumbData(path: string, name: string, product = false) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+      ...(product ? [{ "@type": "ListItem", position: 2, name: "Products", item: "/products" }] : []),
+      { "@type": "ListItem", position: product ? 3 : 2, name, item: canonicalPath(path) },
+    ],
+  };
+}
+
+export function pageHead(
+  title: string,
+  description: string,
+  path: string,
+  options: { fullTitle?: boolean; noindex?: boolean; type?: string; breadcrumb?: string } = {},
+) {
+  const url = canonicalPath(path);
+  const seoTitle = options.fullTitle ? title : `${title} | Attestar`;
   return {
     meta: [
-      { title: `${title} | ${companyName}` },
+      { title: seoTitle },
       { name: "description", content: description },
-      { property: "og:title", content: title },
+      { property: "og:title", content: seoTitle },
       { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: options.type ?? "website" },
+      { property: "og:url", content: url },
+      { property: "og:locale", content: "en_RW" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: seoTitle },
+      { name: "twitter:description", content: description },
+      ...(options.noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
+    links: [{ rel: "canonical", href: url }],
+    scripts: options.breadcrumb ? [jsonLd(breadcrumbData(url, options.breadcrumb))] : [],
   };
 }
 export const services = [
@@ -46,7 +87,7 @@ export const services = [
   {
     title: "On-Site Field Troubleshooting & Wiring",
     description:
-      "On-site support across Rwanda for panel wiring, safety switches and sensor faults.",
+      "Discuss on-site support for panel wiring, safety switches and sensor faults. Location and scheduling are confirmed with our team.",
     points: ["Electrical wiring", "Safety interlocks", "Sensor faults"],
   },
 ];

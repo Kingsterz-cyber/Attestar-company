@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import { Header, Footer } from "../components/site-layout";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { jsonLd, legalCompanyName } from "../lib/site";
 
 function NotFoundComponent() {
   return (
@@ -94,22 +95,20 @@ export const Route = createRootRouteWithContext<{
         content: "_OXkRgcUmitQwMUbt4L5crxYAEYDd2j6O_kLHeFMDn0",
       },
 
-      { title: "Attestar" },
-      {
-        name: "description",
-        content:
-          "Generator parts, repair, scheduled servicing and practical training.",
-      },
       { name: "author", content: "Attestar" },
-      { property: "og:title", content: "Attestar" },
-      {
-        property: "og:description",
-        content:
-          "Generator parts, repair, scheduled servicing and practical training.",
-      },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: legalCompanyName },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [jsonLd({
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "Organization", "@id": "/#organization", name: legalCompanyName,
+          areaServed: { "@type": "Country", name: "Rwanda" } },
+        { "@type": "WebSite", "@id": "/#website", name: legalCompanyName,
+          inLanguage: "en", publisher: { "@id": "/#organization" } },
+      ],
+    })],
     links: [
       {
         rel: "stylesheet",
