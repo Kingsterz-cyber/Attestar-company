@@ -17,3 +17,8 @@
 - [x] Provide the SEO verification report and deployment/Search Console instructions
 - [x] Owner confirmed the Render public hosting URL; apply it to canonical links and crawler references
 - [ ] Deploy updated source to Render (requires owner’s Render deployment)
+
+- [ ] Replace unrelated reviews with six clearly labelled Attestar samples
+- [ ] Add central pricing, quantity controls, multi-product draft and custom parts request
+- [ ] Connect combined enquiries to existing delivery and WhatsApp
+- [ ] Verify quantities, persistence, submissions, themes, layouts and SEO; provide implementation report
