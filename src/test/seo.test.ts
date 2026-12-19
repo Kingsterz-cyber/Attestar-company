@@ -7,8 +7,8 @@ describe("SEO page identity", () => {
   it("canonicalizes catalogue filters to the public page without query or hash variants", () => {
     expect(canonicalPath("/products/?category=filters#parts")).toBe("/products");
     const head = pageHead("Generator parts Rwanda", "Catalogue information", "/products?q=oil");
-    expect(head.links).toEqual([{ rel: "canonical", href: "/products" }]);
-    expect(head.meta).toContainEqual({ property: "og:url", content: "/products" });
+    expect(head.links).toEqual([{ rel: "canonical", href: "https://attestar-company.onrender.com/products" }]);
+    expect(head.meta).toContainEqual({ property: "og:url", content: "https://attestar-company.onrender.com/products" });
   });
 
   it("keeps the owner’s exact homepage SEO title", () => {

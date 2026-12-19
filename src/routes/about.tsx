@@ -9,7 +9,7 @@ export const Route = createFileRoute("/about")({
       "About Attestar Company Limited in Rwanda",
       "Meet Attestar Company Limited: generator parts, technical support and practical training enquiries for generator owners, technicians and businesses in Rwanda.",
       "/about",
-      { breadcrumb: "About Attestar" },
+      { breadcrumb: "About Attestar", image: "/images/seo-home.jpg" },
     ),
   component: About,
 });

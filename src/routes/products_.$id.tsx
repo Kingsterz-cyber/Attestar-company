@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowLeft, Info, MessageCircle } from "lucide-react";
 import { products, categoryName } from "../lib/catalog";
 import { ProductCard } from "../components/product-card";
-import { breadcrumbData, jsonLd, pageHead } from "../lib/site";
+import { breadcrumbData, jsonLd, pageHead, publicUrl } from "../lib/site";
 import { formatRWF, getProductDisplayPrice, productWhatsAppUrl } from "../lib/whatsapp";
 
 export const Route = createFileRoute("/products_/$id")({
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/products_/$id")({
     const path = `/products/${p.id}`;
     const identifier = p.part || p.id;
     const description = `${p.name}${p.part ? ` (${p.part})` : ` (catalogue reference ${p.id})`} — ${p.summary || categoryName(p.category)}. Ask Attestar in Rwanda to confirm specifications, fitment, price and availability.`;
-    const head = pageHead(`${p.name} ${identifier} Rwanda`, description, path, { type: "product" });
+    const head = pageHead(`${p.name} ${identifier} Rwanda`, description, path, { type: "product", image: `/images/seo-${p.id}.jpg` });
     return {
       ...head,
       scripts: [
@@ -28,6 +28,7 @@ export const Route = createFileRoute("/products_/$id")({
         jsonLd({
           "@context": "https://schema.org", "@type": "Product",
           name: p.name, description,
+          image: publicUrl(p.image), url: publicUrl(path),
           category: categoryName(p.category),
           ...(p.part ? { sku: p.part } : {}),
           ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),

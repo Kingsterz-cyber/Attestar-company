@@ -9,7 +9,7 @@ export const Route = createFileRoute("/training")({
       "Generator Repair Training in Rwanda",
       "Enquire about practical generator repair and maintenance training in Rwanda. Discuss operation, electrical controls and technical skills directly with Attestar.",
       "/training",
-      { breadcrumb: "Technical training" },
+      { breadcrumb: "Technical training", image: "/images/seo-training.jpg" },
     ),
   component: Training,
 });

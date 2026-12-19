@@ -14,7 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import { Header, Footer } from "../components/site-layout";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { jsonLd, legalCompanyName } from "../lib/site";
+import { jsonLd, legalCompanyName, publicUrl } from "../lib/site";
 
 function NotFoundComponent() {
   return (
@@ -103,10 +103,10 @@ export const Route = createRootRouteWithContext<{
     scripts: [jsonLd({
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "Organization", "@id": "/#organization", name: legalCompanyName,
+        { "@type": "Organization", "@id": `${publicUrl("/")}#organization`, name: legalCompanyName, url: publicUrl("/"),
           areaServed: { "@type": "Country", name: "Rwanda" } },
-        { "@type": "WebSite", "@id": "/#website", name: legalCompanyName,
-          inLanguage: "en", publisher: { "@id": "/#organization" } },
+        { "@type": "WebSite", "@id": `${publicUrl("/")}#website`, name: legalCompanyName, url: publicUrl("/"),
+          inLanguage: "en", publisher: { "@id": `${publicUrl("/")}#organization` } },
       ],
     })],
     links: [

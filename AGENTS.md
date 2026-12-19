@@ -44,6 +44,6 @@ use the editor.
 - Theme preference uses the existing root dark class and an early head script; header controls persist only that preference, avoiding a wrong-theme flash across routes.
 
 ## SEO architecture
-- Extend pageHead in src/lib/site.ts for leaf metadata and query-free self-referencing canonical paths; root head holds only sitewide defaults and Organization/WebSite data to avoid duplicate page identity.
+- Extend pageHead in src/lib/site.ts for leaf metadata and query-free absolute canonical URLs using the owner-confirmed production origin; root head holds only sitewide defaults and Organization/WebSite data to avoid duplicate page identity.
 - Product structured data uses catalogue identifiers and descriptions, never indicative/demo offers or unverified availability and reviews; missing product content is noindex.
-- Preserve the existing external sitemap base until the final public hosting URL is confirmed; keep all catalogue product paths in sync and omit lastmod without authoritative page-specific timestamps.
+- Keep sitemap and robots references aligned with the owner-confirmed production origin and all catalogue product paths; omit lastmod without authoritative page-specific timestamps.

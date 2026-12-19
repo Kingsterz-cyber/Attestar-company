@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
       "Attestar Company Limited | Generator Parts & Training Rwanda",
       "Find generator spare parts, engine oils, starter batteries, filters and generator repair training information at Attestar Company Limited in Rwanda. Contact our team today.",
       "/",
-      { fullTitle: true },
+      { fullTitle: true, image: "/images/seo-home.jpg" },
     ),
   component: Home,
 });

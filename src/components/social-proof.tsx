@@ -75,6 +75,8 @@ export function SocialProof() {
                 className="social-avatar-photo"
                 src={avatarReference}
                 alt=""
+                width={917}
+                height={499}
                 loading="lazy"
                 style={{ transform: "translate(-60px, -298px)" }}
               />
@@ -107,6 +109,8 @@ export function SocialProof() {
                       className="social-avatar-photo"
                       src={avatarReference}
                       alt=""
+                      width={917}
+                      height={499}
                       loading="lazy"
                       style={{ transform: `translate(${post.avatarPosition})` }}
                     />

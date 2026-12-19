@@ -1,11 +1,16 @@
 export const companyName = "Attestar";
 export const companyDescriptor = "ENGINEERING";
 export const legalCompanyName = "Attestar Company Limited";
+export const productionOrigin = "https://attestar-company.onrender.com";
 
 // Self-referencing paths stay correct when the app receives its public domain.
 export function canonicalPath(path: string) {
   const clean = path.split(/[?#]/)[0] || "/";
   return clean === "/" ? "/" : `/${clean.replace(/^\/+|\/+$/g, "")}`;
+}
+
+export function publicUrl(path: string) {
+  return `${productionOrigin}${canonicalPath(path)}`;
 }
 
 export function jsonLd(data: Record<string, unknown>) {
@@ -20,9 +25,9 @@ export function breadcrumbData(path: string, name: string, product = false) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-      ...(product ? [{ "@type": "ListItem", position: 2, name: "Products", item: "/products" }] : []),
-      { "@type": "ListItem", position: product ? 3 : 2, name, item: canonicalPath(path) },
+      { "@type": "ListItem", position: 1, name: "Home", item: publicUrl("/") },
+      ...(product ? [{ "@type": "ListItem", position: 2, name: "Products", item: publicUrl("/products") }] : []),
+      { "@type": "ListItem", position: product ? 3 : 2, name, item: publicUrl(path) },
     ],
   };
 }
@@ -31,9 +36,9 @@ export function pageHead(
   title: string,
   description: string,
   path: string,
-  options: { fullTitle?: boolean; noindex?: boolean; type?: string; breadcrumb?: string } = {},
+  options: { fullTitle?: boolean; noindex?: boolean; type?: string; breadcrumb?: string; image?: string } = {},
 ) {
-  const url = canonicalPath(path);
+  const url = publicUrl(path);
   const seoTitle = options.fullTitle ? title : `${title} | Attestar`;
   return {
     meta: [
@@ -47,10 +52,16 @@ export function pageHead(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: seoTitle },
       { name: "twitter:description", content: description },
+      ...(options.image ? [
+        { property: "og:image", content: publicUrl(options.image) },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { name: "twitter:image", content: publicUrl(options.image) },
+      ] : []),
       ...(options.noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
     links: [{ rel: "canonical", href: url }],
-    scripts: options.breadcrumb ? [jsonLd(breadcrumbData(url, options.breadcrumb))] : [],
+    scripts: options.breadcrumb ? [jsonLd(breadcrumbData(path, options.breadcrumb))] : [],
   };
 }
 export const services = [
