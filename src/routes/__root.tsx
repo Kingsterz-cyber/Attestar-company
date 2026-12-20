@@ -1,4 +1,3 @@
-
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -11,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { OrderProvider } from "../components/order-experience";
 import { Header, Footer } from "../components/site-layout";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -21,9 +21,7 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">
-          Page not found
-        </h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
@@ -100,15 +98,28 @@ export const Route = createRootRouteWithContext<{
       { property: "og:site_name", content: legalCompanyName },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [jsonLd({
-      "@context": "https://schema.org",
-      "@graph": [
-        { "@type": "Organization", "@id": `${publicUrl("/")}#organization`, name: legalCompanyName, url: publicUrl("/"),
-          areaServed: { "@type": "Country", name: "Rwanda" } },
-        { "@type": "WebSite", "@id": `${publicUrl("/")}#website`, name: legalCompanyName, url: publicUrl("/"),
-          inLanguage: "en", publisher: { "@id": `${publicUrl("/")}#organization` } },
-      ],
-    })],
+    scripts: [
+      jsonLd({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": `${publicUrl("/")}#organization`,
+            name: legalCompanyName,
+            url: publicUrl("/"),
+            areaServed: { "@type": "Country", name: "Rwanda" },
+          },
+          {
+            "@type": "WebSite",
+            "@id": `${publicUrl("/")}#website`,
+            name: legalCompanyName,
+            url: publicUrl("/"),
+            inLanguage: "en",
+            publisher: { "@id": `${publicUrl("/")}#organization` },
+          },
+        ],
+      }),
+    ],
     links: [
       {
         rel: "stylesheet",
@@ -157,16 +168,18 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-      <div id="top">
-        <Header />
-        <main id="main-content">
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
+      <OrderProvider>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <div id="top">
+          <Header />
+          <main id="main-content">
+            <Outlet />
+          </main>
+          <Footer />
+        </div>
+      </OrderProvider>
     </QueryClientProvider>
   );
 }

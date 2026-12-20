@@ -6449,3 +6449,65 @@ html.dark .view-all-components {
     align-items: center;
   }
 }
+
+/* Targeted order interactions: keep the existing catalogue surfaces and grid. */
+.order-nav { position:relative; display:flex; align-items:center; gap:5px; flex-shrink:0; color:inherit; background:transparent; border:1px solid currentColor; border-radius:50px; padding:9px; }
+.order-badge { font-size:11px; font-weight:700; min-width:14px; }
+.product-order-controls { margin-top:10px; display:grid; gap:8px; }
+.order-control-row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.order-quantity { display:inline-flex; align-items:center; border:1px solid var(--border); border-radius:8px; background:var(--input-bg); color:var(--foreground); overflow:hidden; flex-shrink:0; }
+.order-quantity button { display:grid; place-items:center; width:34px; height:34px; background:transparent; border:0; color:inherit; transition:background .2s,transform .2s; }
+.order-quantity button:hover { background:var(--accent); }
+.order-quantity button:active { transform:scale(.9); }
+.order-quantity button:disabled { opacity:.35; cursor:not-allowed; }
+.order-quantity input { width:48px; min-width:0; text-align:center; background:transparent; border:0; color:inherit; font:inherit; font-size:12px; }
+.order-line-subtotal { font-size:10px; color:var(--muted-foreground); animation:order-feedback .2s ease-out; }
+.add-to-order { width:100%; min-height:36px; font-size:12px; }
+.add-to-order > span { display:flex; animation:order-feedback .2s ease-out; }
+.product-purchase { flex-wrap:wrap; }
+.product-price strong { white-space:normal; font-size:16px; }
+.product-purchase .product-order { min-height:34px; padding:6px 10px; font-size:10px; }
+.custom-parts-card { position:relative; justify-content:center; gap:18px; padding:26px; min-height:400px; overflow:hidden; color:var(--ivory); background:linear-gradient(135deg,var(--graphite),color-mix(in oklab,var(--graphite) 80%,var(--primary))); border-color:var(--primary); }
+.custom-parts-card::before { content:''; position:absolute; inset:0; pointer-events:none; opacity:.16; background:repeating-linear-gradient(45deg,transparent 0 30px,var(--steel) 31px 32px); }
+.custom-parts-card > * { position:relative; }
+.custom-parts-card h3 { font-family:var(--font-sans); font-size:24px; line-height:1.2; }
+.custom-parts-card p,.custom-parts-card small { font-size:12px; line-height:1.65; color:var(--on-dark-secondary); }
+.custom-parts-card > svg { color:var(--ivory); transition:transform .4s; }
+.custom-parts-card:hover > svg { transform:rotate(25deg); }
+.custom-parts-card .eyebrow { color:var(--ivory); font-size:10px; }
+.custom-parts-card .button { font-size:12px; }
+.order-modal,.order-drawer { color:var(--foreground); background:var(--card); border-color:var(--border); max-height:92dvh; overflow-y:auto; }
+.order-drawer { left:auto; right:0; top:0; transform:none; width:min(100%,560px); max-width:560px; height:100dvh; max-height:100dvh; border-radius:0; display:block; padding:32px 24px; }
+.order-drawer[data-state=open] { animation:order-slide .25s ease-out; }
+.order-drawer h2 { font-size:24px; margin-bottom:12px; }
+.order-drawer h3 { font-family:var(--font-sans); font-size:14px; }
+.order-items { margin:20px 0; display:grid; gap:12px; }
+.order-item { display:grid; grid-template-columns:64px minmax(0,1fr) 28px; gap:12px; padding:15px 0; border-bottom:1px solid var(--border); }
+.order-item img { width:64px; height:64px; object-fit:contain; border-radius:8px; background:var(--ivory); }
+.order-item > div { min-width:0; display:grid; gap:8px; }
+.order-item small,.order-item p { color:var(--muted-foreground); font-size:11px; overflow-wrap:anywhere; }
+.order-item .order-quantity { justify-self:start; }
+.order-remove { color:var(--muted-foreground); border:0; background:transparent; align-self:start; padding:5px; }
+.order-total { display:grid; gap:8px; padding:16px; background:var(--muted); border-radius:10px; margin:18px 0; font-size:13px; }
+.order-total span { color:var(--muted-foreground); font-size:11px; }
+.order-form { display:grid; gap:14px; margin-top:18px; }
+.order-form label { display:grid; gap:7px; font-size:12px; }
+.order-form input,.order-form textarea { width:100%; min-width:0; border:1px solid var(--border); border-radius:7px; background:var(--input-bg); color:var(--foreground); padding:10px; font:inherit; }
+.order-form textarea { min-height:70px; resize:vertical; }
+.order-form label small,.order-help { color:var(--muted-foreground); font-size:11px; line-height:1.6; }
+.order-empty { display:grid; justify-items:center; gap:20px; padding:60px 10px; text-align:center; }
+.order-continue { display:block; margin:20px auto 0; color:var(--foreground); background:transparent; border:0; text-decoration:underline; font-size:12px; }
+.order-confirmation { padding:20px; border:1px solid var(--primary); border-radius:10px; }
+.review-heading { margin-bottom:20px; }
+.social-proof-section .review-heading h2 { color:var(--ivory); }
+.social-proof-section .review-heading p { color:var(--on-dark-secondary); }
+.review-label { font-size:11px; color:var(--on-dark-secondary); }
+.social-proof-featured blockquote { font-size:clamp(20px,2vw,27px); }
+@keyframes order-feedback { from { opacity:.4; transform:translateY(3px); } to { opacity:1; transform:none; } }
+@keyframes order-slide { from { opacity:.5; transform:translateX(30px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:no-preference) { .product-card { animation:order-feedback .35s ease-out; transition:transform .2s,border-color .2s,box-shadow .2s; } .product-card:hover { transform:translateY(-3px); } }
+@media (prefers-reduced-motion:reduce) { .product-card,.order-drawer,.order-line-subtotal,.add-to-order > span,.social-post-card { animation:none!important; transition:none!important; } .product-card:hover,.custom-parts-card:hover > svg { transform:none; } }
+@media(max-width:640px) { .order-drawer { padding:30px 16px; } .order-modal { width:calc(100% - 24px); padding:22px 16px; } .order-item { grid-template-columns:50px minmax(0,1fr) 26px; gap:8px; } .order-item img { width:50px; height:50px; } .header-inner { gap:8px; } .order-nav { padding:7px; } .custom-parts-card { padding:22px; } }
+.reference-details { line-height:1.5; overflow-wrap:anywhere; max-width:260px; }
+.reference-details a { text-decoration:underline; color:var(--primary); }
+.product-info:has(.reference-details) .product-purchase { align-items:flex-start; }

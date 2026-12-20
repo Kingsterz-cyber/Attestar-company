@@ -60,6 +60,19 @@ export type Product = {
   summary?: string;
   priceRWF?: number;
   priceStatus?: "indicative" | "demo";
+  pricing?: {
+    unitPrice: number;
+    unit: string;
+    status: "confirmed" | "demo" | "indicative" | "reference";
+    reference?: {
+      sourceUrl: string;
+      originalUSD: number;
+      usdToRWF: number;
+      rateUrl: string;
+      checkedOn: string;
+    };
+    tiers?: { minimum: number; unitPrice: number; kind: "bulk" | "wholesale" }[];
+  };
 };
 const suppliedProducts: Product[] = [
   {
@@ -398,7 +411,62 @@ const suppliedProducts: Product[] = [
   },
 ];
 
-export const products: Product[] = suppliedProducts;
+// Per-product editable demonstration values; never offers or stock promises.
+const pricingById: Record<string, NonNullable<Product["pricing"]>> = {
+  "part-00": { unitPrice: 45000, unit: "filter", status: "indicative" },
+  "part-01": { unitPrice: 22000, unit: "filter", status: "demo" },
+  "part-03": { unitPrice: 12000, unit: "filter", status: "demo" },
+  "part-05": { unitPrice: 15000, unit: "filter", status: "demo" },
+  "part-09": { unitPrice: 35000, unit: "filter", status: "demo" },
+  "part-07": { unitPrice: 85000, unit: "separator", status: "demo" },
+  "part-26": { unitPrice: 85000, unit: "battery", status: "demo" },
+};
+// External benchmarks are NOT Attestar prices; exclude shipping, taxes and import costs.
+export const referenceExchangeRate = {
+  usdToRWF: 1479.66,
+  sourceUrl: "https://www.xe.com/currencyconverter/convert/?Amount=1&From=USD&To=RWF",
+  checkedOn: "2026-12-20",
+};
+const externalReferences = [
+  {
+    id: "part-00",
+    usd: 14.9,
+    url: "https://greatamericaninc.com/p/706680-donaldson-p555095-fuel-filter/v/706681",
+  },
+  {
+    id: "part-08",
+    usd: 71.3,
+    url: "https://shop.moderngroup.com/hf6604-hydraulic-filter-spin-on/",
+  },
+  {
+    id: "part-11",
+    usd: 10.95,
+    url: "https://www.1877forparts.com/donaldson-p551553-hydraulic-filter/",
+  },
+  {
+    id: "part-12",
+    usd: 24.99,
+    url: "https://www.campingworld.com/cummins-122-0833-onan-oil-filter-diesel-22040.html",
+  },
+  { id: "part-24", usd: 28.48, url: "https://www.motion.com/products/sku/12021056" },
+];
+for (const r of externalReferences)
+  pricingById[r.id] = {
+    unitPrice: Math.round(r.usd * referenceExchangeRate.usdToRWF),
+    unit: "filter",
+    status: "reference",
+    reference: {
+      sourceUrl: r.url,
+      originalUSD: r.usd,
+      usdToRWF: referenceExchangeRate.usdToRWF,
+      rateUrl: referenceExchangeRate.sourceUrl,
+      checkedOn: referenceExchangeRate.checkedOn,
+    },
+  };
+export const products: Product[] = suppliedProducts.map((p) => {
+  const pricing = pricingById[p.id];
+  return pricing ? { ...p, pricing } : p;
+});
 
 const homepageFeaturedIds = ["part-00", "part-02", "part-04", "part-05", "part-06", "part-07"];
 

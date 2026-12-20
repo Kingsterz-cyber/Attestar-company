@@ -3,6 +3,7 @@ import { z } from "zod";
 import { Search, SlidersHorizontal, X, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { products, categories, filterProducts } from "../lib/catalog";
+import { CustomPartsCard } from "../components/order-experience";
 import { ProductCard } from "../components/product-card";
 import { PageIntro } from "../components/page-intro";
 import { pageHead } from "../lib/site";
@@ -168,9 +169,11 @@ function Products() {
                 {results.map((p) => (
                   <ProductCard key={p.id} product={p} />
                 ))}
+                <CustomPartsCard />
               </div>
             ) : (
               <div className="empty-state">
+                <CustomPartsCard />
                 <Search size={32} />
                 <h2>No matching components.</h2>
                 <p>
@@ -187,8 +190,8 @@ function Products() {
               {import.meta.env.DEV
                 ? " Demo prices are development examples, not confirmed offers. "
                 : " Request current prices and availability for unpriced items. "}
-              Donaldson P555095 is shown at an indicative price; confirm final price, availability
-              and fitment before ordering.
+              External reference prices are converted estimates, not Attestar offers; shipping,
+              taxes and import costs are excluded. Confirm final prices and fitment.
             </p>
           </div>
         </div>

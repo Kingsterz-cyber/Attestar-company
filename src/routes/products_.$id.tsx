@@ -1,9 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowLeft, Info, MessageCircle } from "lucide-react";
 import { products, categoryName } from "../lib/catalog";
+import { ProductPrice, ProductOrderControls } from "../components/order-experience";
 import { ProductCard } from "../components/product-card";
 import { breadcrumbData, jsonLd, pageHead, publicUrl } from "../lib/site";
-import { formatRWF, getProductDisplayPrice, productWhatsAppUrl } from "../lib/whatsapp";
+import { productWhatsAppUrl } from "../lib/whatsapp";
 
 export const Route = createFileRoute("/products_/$id")({
   loader: ({ params }) => {
@@ -12,23 +13,32 @@ export const Route = createFileRoute("/products_/$id")({
     return product;
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return pageHead(
-      "Component not found", "This generator component could not be found. Browse the Attestar parts catalogue.",
-      "/products", { noindex: true },
-    );
+    if (!loaderData)
+      return pageHead(
+        "Component not found",
+        "This generator component could not be found. Browse the Attestar parts catalogue.",
+        "/products",
+        { noindex: true },
+      );
     const p = loaderData;
     const path = `/products/${p.id}`;
     const identifier = p.part || p.id;
     const description = `${p.name}${p.part ? ` (${p.part})` : ` (catalogue reference ${p.id})`} — ${p.summary || categoryName(p.category)}. Ask Attestar in Rwanda to confirm specifications, fitment, price and availability.`;
-    const head = pageHead(`${p.name} ${identifier} Rwanda`, description, path, { type: "product", image: `/images/seo-${p.id}.jpg` });
+    const head = pageHead(`${p.name} ${identifier} Rwanda`, description, path, {
+      type: "product",
+      image: `/images/seo-${p.id}.jpg`,
+    });
     return {
       ...head,
       scripts: [
         jsonLd(breadcrumbData(path, `${p.name} ${identifier}`, true)),
         jsonLd({
-          "@context": "https://schema.org", "@type": "Product",
-          name: p.name, description,
-          image: publicUrl(p.image), url: publicUrl(path),
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: p.name,
+          description,
+          image: publicUrl(p.image),
+          url: publicUrl(path),
           category: categoryName(p.category),
           ...(p.part ? { sku: p.part } : {}),
           ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
@@ -56,7 +66,7 @@ export const Route = createFileRoute("/products_/$id")({
 
 function ProductDetail() {
   const p = Route.useLoaderData();
-  const displayPrice = getProductDisplayPrice(p);
+
   const related = products.filter((r) => r.category === p.category && r.id !== p.id).slice(0, 4);
   return (
     <div className="container detail-page">
@@ -65,7 +75,13 @@ function ProductDetail() {
       </Link>
       <div className="detail-grid">
         <div className="detail-image">
-          <img src={p.image} alt={`${p.name}${p.part ? `, part ${p.part}` : ""}`} width={650} height={550} fetchPriority="high" />
+          <img
+            src={p.image}
+            alt={`${p.name}${p.part ? `, part ${p.part}` : ""}`}
+            width={650}
+            height={550}
+            fetchPriority="high"
+          />
         </div>
         <div className="detail-copy">
           <span className="eyebrow">{categoryName(p.category)}</span>
@@ -75,19 +91,9 @@ function ProductDetail() {
             team to confirm the right specification for your application.
           </p>
           <div className="detail-price">
-            {displayPrice !== undefined ? (
-              <strong className="numeric">{formatRWF(displayPrice)}</strong>
-            ) : (
-              <strong>Price on request</strong>
-            )}
-            <span>
-              {p.priceRWF === undefined
-                ? "Confirm availability and pricing"
-                : p.priceStatus === "demo"
-                  ? "Demo price · not confirmed"
-                  : "Indicative price"}
-            </span>
+            <ProductPrice product={p} />
           </div>
+          <ProductOrderControls product={p} />
           <dl>
             <div>
               <dt>Category</dt>

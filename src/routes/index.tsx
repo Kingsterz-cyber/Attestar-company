@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { categories, filterProducts, homepageProducts, products } from "../lib/catalog";
 import { pageHead } from "../lib/site";
+import { CustomPartsCard } from "../components/order-experience";
 import { ProductCard } from "../components/product-card";
 import { ContactExperience } from "../components/contact-experience";
 import {
@@ -54,9 +55,9 @@ function Home() {
               </h2>
             </div>
             <p>
-              Explore generator spare parts, engine oils, starter batteries and fuel hoses for
-              your equipment in Rwanda. Search by product, brand or part number, then confirm
-              fitment and availability directly on WhatsApp.
+              Explore generator spare parts, engine oils, starter batteries and fuel hoses for your
+              equipment in Rwanda. Search by product, brand or part number, then confirm fitment and
+              availability directly on WhatsApp.
             </p>
           </div>
 
@@ -122,9 +123,11 @@ function Home() {
               {visibleProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
+              <CustomPartsCard />
             </div>
           ) : (
             <div className="empty-state hub-empty">
+              <CustomPartsCard />
               <Search size={30} />
               <h3>No matching components.</h3>
               <p>Try another name or part number, or send the requirement to our team.</p>
@@ -155,8 +158,9 @@ function Home() {
               {import.meta.env.DEV
                 ? " Demo prices are development examples, not confirmed offers. "
                 : " Request current prices and availability for unpriced items. "}
-              Donaldson P555095 is shown at an indicative price; confirm availability and fitment
-              before ordering.
+              External reference prices exclude shipping, tax and import costs; they are not
+              Attestar selling prices. Confirm availability, selling unit and fitment before
+              ordering.
             </p>
           </div>
         </div>

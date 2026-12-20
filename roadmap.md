@@ -22,3 +22,5 @@
 - [ ] Add central pricing, quantity controls, multi-product draft and custom parts request
 - [ ] Connect combined enquiries to existing delivery and WhatsApp
 - [ ] Verify quantities, persistence, submissions, themes, layouts and SEO; provide implementation report
+
+- [ ] Research exact-product external reference prices and source an RWF conversion rate (not Attestar selling prices)

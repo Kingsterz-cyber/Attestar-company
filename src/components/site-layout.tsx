@@ -4,6 +4,8 @@ import { ArrowUpRight, Menu, X, ArrowRight, Zap, Moon, Sun } from "lucide-react"
 import { companyName, companyDescriptor } from "../lib/site";
 import { generalWhatsAppUrl, whatsappDisplay } from "../lib/whatsapp";
 
+import { OrderButton } from "./order-experience";
+
 const navigation = [
   { to: "/", label: "Home" },
   { to: "/products", label: "Products" },
@@ -97,6 +99,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        <OrderButton />
         <button
           type="button"
           className="theme-toggle"

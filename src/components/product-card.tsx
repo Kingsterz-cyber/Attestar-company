@@ -1,11 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { categoryName, type Product } from "../lib/catalog";
-import { formatRWF, getProductDisplayPrice, productWhatsAppUrl } from "../lib/whatsapp";
+import { productWhatsAppUrl } from "../lib/whatsapp";
+import { ProductPrice, ProductOrderControls } from "./order-experience";
 
 export function ProductCard({ product: p }: { product: Product }) {
-  const displayPrice = getProductDisplayPrice(p);
-
   return (
     <article className="product-card">
       <Link
@@ -14,7 +13,13 @@ export function ProductCard({ product: p }: { product: Product }) {
         className="product-image"
         aria-label={`View ${p.name}`}
       >
-        <img src={p.image} alt={`${p.name}${p.part ? `, part ${p.part}` : ""}`} width={400} height={320} loading="lazy" />
+        <img
+          src={p.image}
+          alt={`${p.name}${p.part ? `, part ${p.part}` : ""}`}
+          width={400}
+          height={320}
+          loading="lazy"
+        />
         <span className="product-badge">{categoryName(p.category)}</span>
         <span className="image-arrow">
           <ArrowUpRight size={17} />
@@ -34,21 +39,7 @@ export function ProductCard({ product: p }: { product: Product }) {
           {p.summary ?? "Ask us to confirm fitment with your engine details."}
         </p>
         <div className="product-purchase">
-          <div className="product-price">
-            {displayPrice !== undefined ? (
-              <>
-                <strong className="numeric">{formatRWF(displayPrice)}</strong>
-                <span>
-                  {p.priceStatus === "demo" ? "Demo price · not confirmed" : "Indicative price"}
-                </span>
-              </>
-            ) : (
-              <>
-                <strong>Price on request</strong>
-                <span>Confirm availability</span>
-              </>
-            )}
-          </div>
+          <ProductPrice product={p} />
           <a
             href={productWhatsAppUrl(p)}
             target="_blank"
@@ -57,12 +48,13 @@ export function ProductCard({ product: p }: { product: Product }) {
             aria-label={`Order ${p.name} on WhatsApp`}
           >
             <MessageCircle size={14} aria-hidden="true" />
-            <span>Order on WhatsApp</span>
+            <span>WhatsApp</span>
             <span className="product-order-icon" aria-hidden="true">
               <ArrowUpRight size={15} />
             </span>
           </a>
         </div>
+        <ProductOrderControls product={p} />
       </div>
     </article>
   );

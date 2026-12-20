@@ -39,11 +39,15 @@ use the editor.
 - Keep the support-topic controls and enquiry UI in src/components/contact-experience.tsx, shared by the homepage and contact route so both submission paths remain consistent.
 - Filter cross-references come only from the Cloud table filter_cross_references (verified rows with a source) plus exact catalogue part matches; the lookup never generates or guesses alternatives.
 - Transcribe only clearly readable product labels into catalogue metadata and retain the supplied filename as evidence; an image identifying a part does not verify interchangeability.
-- Keep editorial pull-quote content in src/components/social-proof.tsx and label it as editorial until verified customer stories are supplied.
+- Review approval and copy live in src/lib/customer-reviews.ts; samples remain visibly labelled and never add ratings or review schema.
 
-- Theme preference uses the existing root dark class and an early head script; header controls persist only that preference, avoiding a wrong-theme flash across routes.
+- Theme preference uses the existing root dark class and an early head script; keep order drafts separate from theme preference.
 
 ## SEO architecture
 - Extend pageHead in src/lib/site.ts for leaf metadata and query-free absolute canonical URLs using the owner-confirmed production origin; root head holds only sitewide defaults and Organization/WebSite data to avoid duplicate page identity.
 - Product structured data uses catalogue identifiers and descriptions, never indicative/demo offers or unverified availability and reviews; missing product content is noindex.
 - Keep sitemap and robots references aligned with the owner-confirmed production origin and all catalogue product paths; omit lastmod without authoritative page-specific timestamps.
+
+## Order enquiries
+- Mount the shared OrderProvider in the root; temporary visitor drafts hydrate from browser storage, while submitted enquiries use the existing private Cloud submission function.
+- Pricing lives only in catalogue metadata; order calculations use src/lib/order.ts and exclude demonstration/reference prices from confirmed totals. External references retain source, currency, conversion and date; never infer local offers or stock.
