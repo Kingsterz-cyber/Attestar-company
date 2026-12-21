@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { categoryName, type Product } from "../lib/catalog";
-import { productWhatsAppUrl } from "../lib/whatsapp";
 import { ProductPrice, ProductOrderControls } from "./order-experience";
 
 export function ProductCard({ product: p }: { product: Product }) {
@@ -40,19 +39,6 @@ export function ProductCard({ product: p }: { product: Product }) {
         </p>
         <div className="product-purchase">
           <ProductPrice product={p} />
-          <a
-            href={productWhatsAppUrl(p)}
-            target="_blank"
-            rel="noreferrer"
-            className="button primary product-order"
-            aria-label={`Order ${p.name} on WhatsApp`}
-          >
-            <MessageCircle size={14} aria-hidden="true" />
-            <span>WhatsApp</span>
-            <span className="product-order-icon" aria-hidden="true">
-              <ArrowUpRight size={15} />
-            </span>
-          </a>
         </div>
         <ProductOrderControls product={p} />
       </div>

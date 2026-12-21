@@ -60,25 +60,26 @@ describe("Indicative WhatsApp ordering", () => {
     });
     expect(products.filter((product) => product.priceRWF !== undefined)).toHaveLength(4);
   });
-  it("includes the supplied product, part number and indicative price in the order message", () => {
+  it("includes product details without treating an external price as a confirmed offer", () => {
     const product = products[0];
     expect(product).toBeDefined();
     if (!product) return;
     const url = new URL(productWhatsAppUrl(product));
     expect(url.origin + url.pathname).toBe("https://wa.me/250788527301");
     const message = url.searchParams.get("text") ?? "";
-    expect(message).toContain("I would like to order Donaldson Fuel Filter");
+    expect(message).toContain("I would like to enquire about Donaldson Fuel Filter");
     expect(message).toContain("(Part: P555095)");
-    expect(message).toContain("listed at indicative price 45,000 RWF");
+    expect(message).toContain("Quotation required.");
+    expect(message).not.toContain("45,000 RWF");
     expect(message).toContain("Please confirm availability and compatibility.");
   });
-  it("labels a demo price in the WhatsApp message", () => {
+  it("excludes demonstration prices from the WhatsApp enquiry", () => {
     const product = products.find((item) => item.id === "part-01");
     expect(product).toBeDefined();
     if (!product) return;
     const message = new URL(productWhatsAppUrl(product)).searchParams.get("text") ?? "";
-    expect(message).toContain("demo price 48,000 RWF");
-    expect(message).toContain("development placeholder, not a confirmed selling price");
+    expect(message).not.toContain("48,000 RWF");
+    expect(message).toContain("Quotation required.");
   });
   it("does not add an invented price to unpriced product orders", () => {
     const product = products.find((item) => item.id === "part-02");

@@ -419,7 +419,7 @@ const pricingById: Record<string, NonNullable<Product["pricing"]>> = {
   "part-05": { unitPrice: 15000, unit: "filter", status: "demo" },
   "part-09": { unitPrice: 35000, unit: "filter", status: "demo" },
   "part-07": { unitPrice: 85000, unit: "separator", status: "demo" },
-  "part-26": { unitPrice: 85000, unit: "battery", status: "demo" },
+  "part-26": { unitPrice: 85000, unit: "charger", status: "demo" },
 };
 // External benchmarks are NOT Attestar prices; exclude shipping, taxes and import costs.
 export const referenceExchangeRate = {

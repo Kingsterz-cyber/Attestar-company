@@ -1,10 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowLeft, Info, MessageCircle } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, Info } from "lucide-react";
 import { products, categoryName } from "../lib/catalog";
 import { ProductPrice, ProductOrderControls } from "../components/order-experience";
 import { ProductCard } from "../components/product-card";
 import { breadcrumbData, jsonLd, pageHead, publicUrl } from "../lib/site";
-import { productWhatsAppUrl } from "../lib/whatsapp";
 
 export const Route = createFileRoute("/products_/$id")({
   loader: ({ params }) => {
@@ -122,14 +121,6 @@ function ProductDetail() {
             </p>
           </div>
           <div className="detail-order-actions">
-            <a
-              href={productWhatsAppUrl(p)}
-              target="_blank"
-              rel="noreferrer"
-              className="button primary"
-            >
-              <MessageCircle size={18} /> Order on WhatsApp
-            </a>
             <Link
               to="/contact"
               search={{ subject: `Quote: ${p.name}${p.part ? ` (${p.part})` : ""}` }}

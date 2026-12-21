@@ -17,7 +17,7 @@ import {
 } from "../lib/order";
 import { submitContact } from "../lib/contact.functions";
 import { contactSchema } from "../lib/contact-schema";
-import { whatsappUrl } from "../lib/whatsapp";
+import { productWhatsAppUrl, whatsappUrl } from "../lib/whatsapp";
 const OrderContext = createContext<{
   lines: OrderLine[];
   custom: CustomPart[];
@@ -170,6 +170,14 @@ export function ProductOrderControls({ product: p }: { product: Product }) {
         <span key={String(added)}>{added ? <Check size={15} /> : <Plus size={15} />}</span>
         {added ? "Added · Add again" : "Add to Order"}
       </button>
+      <a
+        className="order-single-whatsapp"
+        href={productWhatsAppUrl(p, q)}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Enquire on WhatsApp <ArrowUpRight size={13} />
+      </a>
       <span role="status" className="sr-only">
         {added ? `${q} ${p.name} added to your order` : ""}
       </span>

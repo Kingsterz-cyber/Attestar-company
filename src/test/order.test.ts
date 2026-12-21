@@ -1,3 +1,4 @@
+import { productWhatsAppUrl } from "../lib/whatsapp";
 import { describe, expect, it } from "vitest";
 import {
   addProduct,
@@ -13,6 +14,11 @@ const filter: Product = {
   pricing: { unit: "filter", unitPrice: 12000, status: "confirmed" },
 };
 describe("Order enquiry rules", () => {
+  it("keeps selected quantity in direct WhatsApp enquiries", () => {
+    const text = new URL(productWhatsAppUrl(products[0]!, 10)).searchParams.get("text") ?? "";
+    expect(text).toContain("Quantity: 10 filter");
+    expect(text).toContain("Quotation required.");
+  });
   it("starts at one and never accepts quantities below one or fractional quantities", () => {
     expect(quantityValue(0)).toBe(1);
     expect(quantityValue(-3)).toBe(1);

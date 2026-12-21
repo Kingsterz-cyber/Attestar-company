@@ -6511,3 +6511,6 @@ html.dark .view-all-components {
 .reference-details { line-height:1.5; overflow-wrap:anywhere; max-width:260px; }
 .reference-details a { text-decoration:underline; color:var(--primary); }
 .product-info:has(.reference-details) .product-purchase { align-items:flex-start; }
+.order-single-whatsapp { display:flex; align-items:center; justify-content:center; gap:5px; font-size:10px; color:var(--primary); }
+/* Override the centered dialog's individual translate property for edge drawers. */
+.order-drawer { translate:none; }
